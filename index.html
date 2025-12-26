@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Tarefas</title>
+    <!-- Link para o seu arquivo CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app-container">
+        
+        <!-- Cabeçalho do App -->
+        <header class="app-header">
+            <h1>Minhas Tarefas</h1>
+            <p id="date-display">Segunda-feira, 23 de Outubro</p>
+        </header>
+
+        <!-- Seção de Entrada (Adicionar Tarefa) -->
+        <section class="input-section">
+            <form id="task-form">
+                <div class="input-group">
+                    <input 
+                        type="text" 
+                        id="new-task-input" 
+                        placeholder="O que precisa ser feito?" 
+                        autocomplete="off"
+                        required
+                        aria-label="Adicionar nova tarefa"
+                    >
+                </div>
+                <div class="input-group secondary-inputs">
+                    <input type="text" id="task-assignee" placeholder="Quem vai fazer?" autocomplete="off">
+                    <input type="date" id="task-duedate" aria-label="Data de entrega">
+                    <select id="task-priority" aria-label="Prioridade">
+                        <option value="normal">Normal (Azul)</option>
+                        <option value="high">Prioridade (Laranja)</option>
+                        <option value="urgent">Urgente (Vermelho)</option>
+                    </select>
+                </div>
+                <button type="submit" id="add-btn" aria-label="Criar tarefa">
+                    Adicionar Tarefa
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+        <!-- Seção da Lista de Tarefas -->
+        <section class="list-section">
+            <div class="board" id="task-board">
+                <div class="column">
+                    <h3>Novo</h3>
+                    <ul id="col-new" class="task-list"></ul>
+                </div>
+                <div class="column">
+                    <h3>Pendentes</h3>
+                    <ul id="col-pending" class="task-list"></ul>
+                </div>
+                <div class="column">
+                    <h3>Concluídos</h3>
+                    <ul id="col-completed" class="task-list"></ul>
+                </div>
+                <div class="column">
+                    <h3>Arquivados</h3>
+                    <ul id="col-archived" class="task-list"></ul>
+                </div>
+            </div>
+        </section>
+
+    <!-- Link para o seu arquivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
